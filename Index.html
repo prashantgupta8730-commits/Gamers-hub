@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090b14">
+  <title>Gamers Hub | Play. Compete. Level Up.</title>
+  <style>
+    :root{
+      --bg:#090b14;--surface:#111522;--surface-2:#171d2e;--line:rgba(255,255,255,.09);
+      --text:#f5f7ff;--muted:#9ba5bb;--purple:#8b5cf6;--cyan:#22d3ee;
+      --green:#34d399;--radius:20px;--shadow:0 18px 55px rgba(0,0,0,.28)
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth;scroll-padding-top:90px}
+    body{min-height:100vh;background:var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Arial,sans-serif;line-height:1.5}
+    body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(circle at 15% 5%,rgba(139,92,246,.13),transparent 30%),radial-gradient(circle at 90% 25%,rgba(34,211,238,.08),transparent 27%)}
+    a{color:inherit;text-decoration:none}
+    button,input,select{font:inherit}
+    button{cursor:pointer}
+    .wrap{width:min(1160px,calc(100% - 40px));margin:auto}
+    .topbar{position:sticky;top:0;z-index:20;background:rgba(9,11,20,.82);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+    .nav-inner{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:22px}
+    .brand{display:flex;align-items:center;gap:11px;font-weight:900;letter-spacing:.7px;font-size:1.12rem}
+    .brand-mark{width:39px;height:39px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(135deg,var(--purple),#5542d8);box-shadow:0 8px 25px rgba(139,92,246,.35);font-size:20px}
+    .brand span:last-child{color:#c4b5fd}
+    nav{display:flex;align-items:center;gap:8px}
+    nav a{color:var(--muted);padding:10px 14px;border-radius:11px;font-size:.92rem;font-weight:650;transition:.2s}
+    nav a:hover,nav a.active{color:white;background:rgba(139,92,246,.14)}
+    .nav-cta,.primary{border:0;color:white;background:linear-gradient(135deg,#8b5cf6,#6445df);font-weight:800;border-radius:12px;padding:12px 18px;box-shadow:0 8px 24px rgba(109,75,230,.24);transition:transform .2s,filter .2s}
+    .nav-cta:hover,.primary:hover{transform:translateY(-2px);filter:brightness(1.1)}
+    .menu-btn{display:none;background:var(--surface-2);border:1px solid var(--line);color:white;border-radius:10px;padding:9px 12px}
+    .hero{padding:76px 0 50px;overflow:hidden}
+    .hero-grid{display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:45px}
+    .eyebrow{display:inline-flex;align-items:center;gap:8px;color:#c4b5fd;background:rgba(139,92,246,.12);border:1px solid rgba(167,139,250,.22);padding:7px 12px;border-radius:999px;font-size:.78rem;font-weight:800;letter-spacing:1.1px;text-transform:uppercase}
+    .eyebrow i{width:7px;height:7px;background:var(--green);border-radius:50%;box-shadow:0 0 12px var(--green)}
+    h1{font-size:clamp(2.7rem,6vw,5.25rem);line-height:1.02;letter-spacing:-3px;margin:22px 0 18px;font-weight:950}
+    .gradient-text{background:linear-gradient(90deg,#c4b5fd,#8b5cf6 48%,#67e8f9);-webkit-background-clip:text;background-clip:text;color:transparent}
+    .hero-copy{color:var(--muted);font-size:1.08rem;max-width:530px;margin-bottom:27px}
+    .hero-actions{display:flex;gap:12px;flex-wrap:wrap}
+    .outline{border:1px solid var(--line);color:white;background:rgba(255,255,255,.04);padding:12px 18px;border-radius:12px;font-weight:750}
+    .outline:hover{background:rgba(255,255,255,.09)}
+    .hero-note{display:flex;gap:20px;flex-wrap:wrap;margin-top:30px;color:var(--muted);font-size:.88rem}
+    .hero-note strong{color:white}
+    .hero-art{min-height:350px;position:relative;display:grid;place-items:center}
+    .orb{position:absolute;width:290px;height:290px;border-radius:50%;background:linear-gradient(135deg,rgba(139,92,246,.28),rgba(34,211,238,.13));filter:blur(1px);box-shadow:0 0 90px rgba(139,92,246,.16)}
+    .feature-card{position:relative;width:min(100%,390px);padding:25px;border:1px solid rgba(255,255,255,.13);border-radius:28px;background:linear-gradient(145deg,rgba(30,37,59,.95),rgba(16,20,34,.92));box-shadow:var(--shadow);transform:rotate(3deg)}
+    .feature-top{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:.78rem;font-weight:800;letter-spacing:1px}
+    .live{color:#86efac;background:rgba(52,211,153,.1);padding:6px 9px;border-radius:999px}
+    .game-emblem{height:185px;margin:20px 0;display:grid;place-items:center;border-radius:20px;background:radial-gradient(circle at 50% 35%,rgba(34,211,238,.23),transparent 40%),linear-gradient(135deg,#28205a,#123345);font-size:6rem;text-shadow:0 10px 35px rgba(34,211,238,.25)}
+    .feature-card h3{font-size:1.35rem}
+    .feature-card p{color:var(--muted);font-size:.9rem;margin-top:5px}
+    .feature-bottom{display:flex;justify-content:space-between;align-items:center;margin-top:18px}
+    .tag{font-size:.75rem;color:#c4b5fd;background:rgba(139,92,246,.13);padding:6px 10px;border-radius:8px}
+    .section{padding:48px 0}
+    .section-head{display:flex;justify-content:space-between;align-items:end;gap:18px;margin-bottom:24px}
+    .kicker{color:#a78bfa;font-size:.76rem;font-weight:850;letter-spacing:1.5px;text-transform:uppercase}
+    h2{font-size:clamp(1.65rem,3vw,2.25rem);letter-spacing:-.8px;margin-top:5px}
+    .subtext{color:var(--muted);font-size:.94rem;margin-top:5px}
+    .toolbar{display:flex;gap:11px;flex-wrap:wrap;margin-bottom:22px}
+    .field{background:var(--surface);border:1px solid var(--line);color:white;border-radius:12px;padding:13px 15px;outline:none}
+    .field:focus{border-color:rgba(167,139,250,.7);box-shadow:0 0 0 3px rgba(139,92,246,.12)}
+    #search{flex:1;min-width:210px}
+    #category{min-width:145px}
+    .game-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:17px}
+    .game-card{overflow:hidden;background:linear-gradient(160deg,#171d2d,#101522);border:1px solid var(--line);border-radius:18px;transition:.22s}
+    .game-card:hover{transform:translateY(-5px);border-color:rgba(167,139,250,.42);box-shadow:0 15px 35px rgba(0,0,0,.22)}
+    .game-art{height:145px;display:grid;place-items:center;font-size:3.8rem;position:relative;background:radial-gradient(circle at 50% 35%,rgba(139,92,246,.25),transparent 52%),linear-gradient(135deg,#222044,#132d3a)}
+    .game-art:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(10,12,22,.25),transparent 60%)}
+    .game-content{padding:16px}
+    .game-meta{display:flex;justify-content:space-between;align-items:center;margin-bottom:9px}
+    .game-content h3{font-size:1.04rem}
+    .game-content p{color:var(--muted);font-size:.83rem;min-height:42px;margin:8px 0 15px}
+    .game-actions{display:flex;gap:8px}
+    .game-actions .primary{flex:1;padding:10px 12px;font-size:.82rem}
+    .favorite{width:42px;border-radius:11px;background:#242b40;color:#c4b5fd;border:1px solid var(--line);font-size:1.1rem}
+    .favorite:hover{background:rgba(139,92,246,.2)}
+    .empty{grid-column:1/-1;text-align:center;padding:38px;border:1px dashed var(--line);border-radius:16px;color:var(--muted)}
+    .play-section{padding-top:5px}
+    .panel{background:linear-gradient(145deg,#171d2d,#101522);border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:var(--shadow)}
+    .play-panel{max-width:760px}
+    #gameArea{margin:20px 0;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+    #gameArea h2{font-size:2rem}
+    #gameArea input{max-width:220px}
+    #message{color:#a7f3d0;font-weight:700;min-height:24px}
+    .secondary{background:#293149;color:#d7def0;border:1px solid var(--line);padding:11px 15px;border-radius:11px;font-weight:750}
+    .hidden{display:none!important}
+    .profile-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:18px}
+    .profile-top{display:flex;align-items:center;gap:15px;margin-bottom:22px}
+    .avatar{width:58px;height:58px;border-radius:18px;display:grid;place-items:center;font-size:1.7rem;background:linear-gradient(135deg,#8b5cf6,#22d3ee)}
+    .profile-top p{color:var(--muted);font-size:.85rem}
+    .profile-form{display:flex;gap:9px;flex-wrap:wrap}
+    .profile-form input{flex:1;min-width:160px}
+    .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+    .stat{padding:17px;background:rgba(255,255,255,.035);border:1px solid var(--line);border-radius:15px}
+    .stat span{display:block;color:var(--muted);font-size:.78rem}
+    .stat strong{display:block;font-size:1.65rem;margin-top:5px}
+    .favorites-list{color:var(--muted);font-size:.9rem;line-height:1.9;overflow-wrap:anywhere}
+    .about-box{display:grid;grid-template-columns:1fr 1fr;gap:25px;align-items:center}
+    .about-box p{color:var(--muted);line-height:1.8}
+    .about-points{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+    .point{padding:14px;border:1px solid var(--line);background:rgba(255,255,255,.03);border-radius:13px;font-size:.88rem}
+    footer{margin-top:45px;border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:.85rem}
+    .footer-inner{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+    @media(max-width:900px){.game-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero-grid{gap:20px}.hero-art{min-height:300px}}
+    @media(max-width:650px){
+      .wrap{width:min(100% - 28px,1160px)}.nav-inner{min-height:66px}.menu-btn{display:block}
+      nav{display:none;position:absolute;top:66px;left:0;right:0;padding:12px 18px 18px;background:#0d1120;border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch}
+      nav.open{display:flex}nav a{padding:12px}.nav-cta{display:none}
+      .hero{padding:50px 0 25px}.hero-grid{grid-template-columns:1fr}.hero-art{min-height:285px}.feature-card{max-width:340px}
+      h1{letter-spacing:-2px}.section{padding:36px 0}.section-head{align-items:start;flex-direction:column}
+      .profile-grid,.about-box{grid-template-columns:1fr}.game-grid{gap:11px}.game-art{height:115px;font-size:3rem}
+      .game-content{padding:12px}.game-content h3{font-size:.95rem}.game-content p{font-size:.78rem}
+      .game-actions .primary{padding:9px 7px;font-size:.75rem}.favorite{width:37px}
+    }
+    @media(max-width:380px){.game-grid{grid-template-columns:1fr}.hero-note{gap:10px}.stats{grid-template-columns:1fr 1fr}}
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap nav-inner">
+      <a class="brand" href="#home"><span class="brand-mark">🎮</span><span>GAMERS <span>HUB</span></span></a>
+      <button class="menu-btn" id="menuBtn" aria-label="Open navigation">☰</button>
+      <nav id="nav">
+        <a class="active" href="#home">Home</a><a href="#games">Games</a><a href="#profile">Profile</a><a href="#about">About</a>
+      </nav>
+      <a class="nav-cta" href="#games">Explore Games ↗</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="wrap hero-grid">
+        <div>
+          <div class="eyebrow"><i></i> YOUR NEXT LEVEL STARTS HERE</div>
+          <h1>PLAY. COMPETE.<br><span class="gradient-text">LEVEL UP.</span></h1>
+          <p class="hero-copy">Enter your gaming zone. Take on quick challenges, beat your best scores and make every play count.</p>
+          <div class="hero-actions">
+            <button class="primary" onclick="document.getElementById('games').scrollIntoView({behavior:'smooth'})">Explore Games&nbsp; →</button>
+            <a class="outline" href="#profile">View Player Hub</a>
+          </div>
+          <div class="hero-note"><span>⚡ <strong>Quick games</strong></span><span>🏆 <strong>Track scores</strong></span><span>⭐ <strong>Save favorites</strong></span></div>
+        </div>
+        <div class="hero-art" aria-label="Featured gaming card">
+          <div class="orb"></div>
+          <div class="feature-card">
+            <div class="feature-top"><span>FEATURED CHALLENGE</span><span class="live">● READY TO PLAY</span></div>
+            <div class="game-emblem">🕹️</div>
+            <h3>Challenge Accepted</h3>
+            <p>Sharpen your skills. Beat your personal best.</p>
+            <div class="feature-bottom"><span class="tag">ARCADE • PUZZLE • ACTION</span><strong>🎯</strong></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="games">
+      <div class="wrap">
+        <div class="section-head"><div><div class="kicker">PICK YOUR CHALLENGE</div><h2>Explore Games</h2><p class="subtext">Find a game and start playing instantly.</p></div><span class="tag" id="gameCount">4 GAMES AVAILABLE</span></div>
+        <div class="toolbar">
+          <input class="field" id="search" placeholder="⌕  Search games..." oninput="showGames()" aria-label="Search games">
+          <select class="field" id="category" onchange="showGames()" aria-label="Filter by category"><option>All</option><option>Arcade</option><option>Puzzle</option><option>Action</option></select>
+        </div>
+        <div class="game-grid" id="gameList"></div>
+      </div>
+    </section>
+
+    <section class="section play-section hidden" id="play">
+      <div class="wrap">
+        <div class="section-head"><div><div class="kicker">GAME IN PROGRESS</div><h2 id="gameTitle">Game</h2><p class="subtext" id="instructions"></p></div></div>
+        <div class="panel play-panel">
+          <div id="gameArea"></div>
+          <p id="message" aria-live="polite"></p>
+          <div style="margin-top:18px"><button class="secondary" onclick="closeGame()">← Back to games</button></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="profile">
+      <div class="wrap">
+        <div class="section-head"><div><div class="kicker">YOUR GAMING ID</div><h2>Player Dashboard</h2><p class="subtext">Your name, best score and saved games in one place.</p></div></div>
+        <div class="profile-grid">
+          <div class="panel">
+            <div class="profile-top"><div class="avatar">👾</div><div><h3 id="welcomeName">New Player</h3><p>Welcome to your player space</p></div></div>
+            <div class="profile-form"><input class="field" id="player" placeholder="Enter your gamer name" maxlength="22"><button class="primary" onclick="savePlayer()">Save Name</button></div>
+            <div style="margin-top:25px"><h3 style="margin-bottom:10px">⭐ Favorite Games</h3><p class="favorites-list" id="favorites">No favorites yet. Save a game to see it here.</p></div>
+          </div>
+          <div class="panel">
+            <div class="kicker" style="margin-bottom:15px">YOUR PERFORMANCE</div>
+            <div class="stats">
+              <div class="stat"><span>🏆 Best Score</span><strong id="best">0</strong></div>
+              <div class="stat"><span>🎮 Games Played</span><strong id="played">0</strong></div>
+              <div class="stat"><span>⭐ Favorites</span><strong id="favCount">0</strong></div>
+              <div class="stat"><span>🚀 Player Level</span><strong id="level">1</strong></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="wrap panel about-box">
+        <div><div class="kicker">ABOUT THE PLATFORM</div><h2>Welcome to Gamers Hub</h2><p style="margin-top:12px">Gamers Hub is a place for quick browser games and friendly personal challenges. Play, learn, improve your scores and enjoy the experience. This project is growing step by step.</p></div>
+        <div class="about-points"><div class="point">⚡ Quick browser games</div><div class="point">🏆 Personal score tracking</div><div class="point">⭐ Favorite game list</div><div class="point">📱 Mobile-friendly layout</div></div>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="wrap footer-inner"><span>© 2026 Gamers Hub. Play Fair. Have Fun. 🎮</span><span>Built for players, one level at a time.</span></div></footer>
+
+  <script>
+    const games=[
+      {id:"click",name:"Speed Clicker",cat:"Arcade",icon:"⚡",desc:"Click as fast as possible in 10 seconds."},
+      {id:"guess",name:"Number Guess",cat:"Puzzle",icon:"🔢",desc:"Find the secret number from 1 to 20."},
+      {id:"memory",name:"Memory Challenge",cat:"Puzzle",icon:"🧠",desc:"Remember the number sequence."},
+      {id:"reaction",name:"Reaction Test",cat:"Action",icon:"🎯",desc:"Test how quickly you can react."}
+    ];
+    let saved;
+    try{saved=JSON.parse(localStorage.getItem("gh")||'{"name":"","best":0,"favorites":[]}')}catch(e){saved={name:"",best:0,favorites:[]}}
+    saved.name=saved.name||"";saved.best=Number(saved.best)||0;saved.favorites=Array.isArray(saved.favorites)?saved.favorites:[];
+    saved.played=Number(saved.played)||0;
+    let timer=null,secret=0,clicks=0,start=0,sequence="",reactionReady=false;
+
+    function store(){localStorage.setItem("gh",JSON.stringify(saved));dashboard()}
+    function showGames(){
+      const q=document.getElementById("search").value.toLowerCase().trim();
+      const c=document.getElementById("category").value;
+      const list=document.getElementById("gameList");list.innerHTML="";
+      const filtered=games.filter(g=>g.name.toLowerCase().includes(q)&&(c==="All"||g.cat===c));
+      document.getElementById("gameCount").textContent=filtered.length+" GAMES FOUND";
+      if(!filtered.length){list.innerHTML='<div class="empty">No games found. Try another search.</div>';return}
+      filtered.forEach(g=>{
+        const el=document.createElement("article");el.className="game-card";
+        const art=document.createElement("div");art.className="game-art";art.textContent=g.icon;
+        const content=document.createElement("div");content.className="game-content";
+        const meta=document.createElement("div");meta.className="game-meta";
+        const category=document.createElement("span");category.className="tag";category.textContent=g.cat.toUpperCase();
+        const label=document.createElement("span");label.style.color="var(--muted)";label.style.fontSize=".75rem";label.textContent="▶ PLAY";
+        meta.append(category,label);
+        const title=document.createElement("h3");title.textContent=g.name;
+        const desc=document.createElement("p");desc.textContent=g.desc;
+        const actions=document.createElement("div");actions.className="game-actions";
+        const playBtn=document.createElement("button");playBtn.className="primary";playBtn.textContent="PLAY NOW";playBtn.onclick=()=>play(g.id);
+        const favBtn=document.createElement("button");favBtn.className="favorite";favBtn.title="Toggle favorite";favBtn.setAttribute("aria-label","Toggle "+g.name+" favorite");favBtn.textContent=saved.favorites.includes(g.id)?"★":"☆";favBtn.onclick=()=>fav(g.id);
+        actions.append(playBtn,favBtn);content.append(meta,title,desc,actions);el.append(art,content);list.appendChild(el);
+      });
+    }
+    function fav(id){
+      saved.favorites.includes(id)?saved.favorites=saved.favorites.filter(x=>x!==id):saved.favorites.push(id);
+      store();showGames();
+    }
+    function play(id){
+      closeGame();
+      const game=games.find(g=>g.id===id);if(!game)return;
+      document.getElementById("play").classList.remove("hidden");
+      document.getElementById("gameTitle").textContent=game.name;
+      const a=document.getElementById("gameArea"),m=document.getElementById("message");m.textContent="";
+      saved.played++;store();
+      if(id==="click"){
+        clicks=0;let t=10;document.getElementById("instructions").textContent="Click as many times as possible in 10 seconds!";
+        a.innerHTML='<h2 id="count">0</h2><button class="primary" id="hit">CLICK ME!</button><span id="time" class="tag">10 seconds</span>';
+        document.getElementById("hit").onclick=()=>{if(t>0){clicks++;document.getElementById("count").textContent=clicks}};
+        timer=setInterval(()=>{t--;const timeEl=document.getElementById("time");if(timeEl)timeEl.textContent=t+" seconds";if(t<=0){clearInterval(timer);timer=null;const hit=document.getElementById("h
